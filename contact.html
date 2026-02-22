@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — Mukiza Pascal Photography</title>
+    <meta name="description"
+        content="Book a session with Mukiza Pascal in Dakar, Senegal. Photography, videography, events and documentary. Call or WhatsApp +221 762 436 893." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+        body {
+            background: var(--charcoal);
+        }
+
+        /* ── Banner ── */
+        .contact-banner {
+            position: relative;
+            height: 45vh;
+            min-height: 320px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 clamp(24px, 7vw, 120px) 56px;
+        }
+
+        .contact-banner-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            filter: brightness(0.35);
+        }
+
+        .contact-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 40%, var(--charcoal) 100%);
+        }
+
+        .contact-banner-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── Main grid ── */
+        .contact-main {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+        }
+
+        @media(max-width:900px) {
+            .contact-main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── Sidebar ── */
+        .contact-sidebar {
+            background: var(--dark);
+            padding: clamp(48px, 8vw, 100px) clamp(32px, 6vw, 80px);
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .c-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .c-icon {
+            width: 48px;
+            height: 48px;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .c-label {
+            font-size: 0.62rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .c-value {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--white);
+        }
+
+        .c-value a {
+            color: inherit;
+            transition: color 0.3s;
+        }
+
+        .c-value a:hover {
+            color: var(--gold);
+        }
+
+        /* WhatsApp direct button */
+        .wa-direct-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #25D366;
+            color: #000;
+            border: none;
+            border-radius: 2px;
+            padding: 14px 24px;
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 8px;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .wa-direct-btn:hover {
+            background: #1ebe5d;
+            transform: translateY(-2px);
+        }
+
+        .wa-direct-btn svg {
+            flex-shrink: 0;
+        }
+
+        /* Availability */
+        .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(201, 169, 110, 0.08);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            padding: 12px 20px;
+            border-radius: 2px;
+            margin: 32px 0;
+        }
+
+        .avail-dot {
+            width: 8px;
+            height: 8px;
+            background: #4caf50;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.25);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.25);
+            }
+
+            50% {
+                box-shadow: 0 0 0 7px rgba(76, 175, 80, 0.06);
+            }
+        }
+
+        .avail-text {
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--silver);
+        }
+
+        /* Social links */
+        .contact-socials {
+            margin-top: 40px;
+        }
+
+        .contact-socials h4 {
+            font-size: 0.62rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--dust);
+            margin-bottom: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1px;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--silver);
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* ── Form panel ── */
+        .contact-form-panel {
+            background: var(--charcoal);
+            padding: clamp(48px, 8vw, 100px) clamp(32px, 6vw, 80px);
+        }
+
+        .form-header {
+            margin-bottom: 36px;
+        }
+
+        .form-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            color: var(--white);
+            font-weight: 400;
+            margin-top: 12px;
+        }
+
+        .form-header h2 em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media(max-width:560px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* WhatsApp send button - big green */
+        .btn-whatsapp {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #25D366;
+            color: #000;
+            border: none;
+            border-radius: 2px;
+            padding: 18px 32px;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 4px;
+            transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ebe5d;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 36px rgba(37, 211, 102, 0.25);
+        }
+
+        .btn-whatsapp svg {
+            flex-shrink: 0;
+        }
+
+        .form-note {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 0.7rem;
+            color: var(--muted);
+        }
+
+        .form-note strong {
+            color: var(--silver);
+        }
+
+        /* ── Map ── */
+        .map-section {
+            position: relative;
+            height: 420px;
+            overflow: hidden;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(60%) invert(90%) hue-rotate(170deg) brightness(0.75) contrast(1.1);
+        }
+
+        .map-tag {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 10px 22px;
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border-radius: 1px;
+            z-index: 2;
+        }
+
+        .map-open-link {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--silver);
+            padding: 10px 20px;
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-radius: 1px;
+            z-index: 2;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .map-open-link:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* ── FAQ ── */
+        .faq-section {
+            background: var(--deep);
+            padding: clamp(60px, 10vw, 120px) clamp(24px, 7vw, 120px);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 56px;
+        }
+
+        .faq-q {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--white);
+            margin-bottom: 12px;
+            padding-left: 16px;
+            border-left: 2px solid var(--gold);
+        }
+
+        .faq-a {
+            font-size: 0.82rem;
+            color: var(--dust);
+            line-height: 1.8;
+            padding-left: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor"></div>
+    <div class="cursor-ring"></div>
+    <div class="page-transition"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav scrolled" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="nav-logo">Pascal<span>.</span></a>
+        <ul class="nav-links" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" class="nav-cta">Let's Talk</a></li>
+        </ul>
+        <button class="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu" role="dialog">
+        <a href="index.html">Home</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- BANNER -->
+    <header class="contact-banner" aria-label="Contact page header">
+        <img class="contact-banner-bg"
+            src="pascal_multimedia/pascal_multimedia_1754082978_3689837908153753549_76574608278.jpg"
+            alt="Photography background" />
+        <div class="contact-banner-content">
+            <div class="section-label"><span>Book a Session</span></div>
+            <h1 class="section-title" style="font-size: clamp(2.5rem,7vw,5.5rem);">Say <em>Hello</em></h1>
+        </div>
+    </header>
+
+    <!-- MAIN GRID -->
+    <main class="contact-main">
+
+        <!-- ── SIDEBAR ── -->
+        <aside class="contact-sidebar">
+            <div class="section-label reveal"><span>Get In Touch</span></div>
+            <h2
+                style="font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);color:var(--white);margin-bottom:40px;font-weight:400;">
+                Let's Create<br><em style="color:var(--gold-light);">Together</em>
+            </h2>
+
+            <div class="c-item reveal">
+                <div class="c-icon">👤</div>
+                <div>
+                    <span class="c-label">Photographer</span>
+                    <span class="c-value">Mukiza Pascal</span>
+                </div>
+            </div>
+
+            <div class="c-item reveal reveal-delay-1">
+                <div class="c-icon">📍</div>
+                <div>
+                    <span class="c-label">Based In</span>
+                    <span class="c-value">Dakar, Sénégal</span>
+                </div>
+            </div>
+
+            <div class="c-item reveal reveal-delay-2">
+                <div class="c-icon">📞</div>
+                <div>
+                    <span class="c-label">Phone / WhatsApp</span>
+                    <span class="c-value">
+                        <a href="tel:+221762436893">+221 762 436 893</a>
+                    </span>
+                </div>
+            </div>
+
+            <div class="c-item reveal reveal-delay-3">
+                <div class="c-icon">✉</div>
+                <div>
+                    <span class="c-label">Email</span>
+                    <span class="c-value">
+                        <a href="mailto:mukizapascal@gmail.com">mukizapascal@gmail.com</a>
+                    </span>
+                </div>
+            </div>
+
+            <div class="c-item reveal">
+                <div class="c-icon">⏱</div>
+                <div>
+                    <span class="c-label">Response Time</span>
+                    <span class="c-value">Within 24 hours</span>
+                </div>
+            </div>
+
+            <!-- Direct WhatsApp chat button -->
+            <a class="wa-direct-btn reveal" href="https://wa.me/221762436893" target="_blank" rel="noopener">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#000">
+                    <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                Chat on WhatsApp
+            </a>
+
+            <div class="availability reveal" style="margin-top: 32px;">
+                <div class="avail-dot"></div>
+                <span class="avail-text">Currently taking bookings in Dakar</span>
+            </div>
+
+            <div class="contact-socials reveal">
+                <h4>Follow the Work</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link">&#9426; Instagram</a>
+                    <a href="#" class="social-link">&#9654; YouTube</a>
+                    <a href="#" class="social-link">&#9670; TikTok</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ── BOOKING FORM ── -->
+        <section class="contact-form-panel">
+            <div class="form-header reveal">
+                <div class="section-label"><span>Booking Request</span></div>
+                <h2>Book a <em>Session</em></h2>
+                <p style="font-size:0.8rem;color:var(--dust);margin-top:10px;line-height:1.7;">
+                    Fill in the details below and click <strong style="color:var(--silver);">Send on WhatsApp</strong> —
+                    your message will be pre-written and ready to send instantly.
+                </p>
+            </div>
+
+            <form id="bookingForm" novalidate>
+
+                <div class="form-row">
+                    <div class="form-group reveal">
+                        <label for="clientName">Your Full Name *</label>
+                        <input type="text" id="clientName" name="clientName" placeholder="Your name" required />
+                    </div>
+                    <div class="form-group reveal reveal-delay-1">
+                        <label for="clientPhone">Your Phone / WhatsApp *</label>
+                        <input type="tel" id="clientPhone" name="clientPhone" placeholder="+221 XX XXX XXXX" required />
+                    </div>
+                </div>
+
+                <div class="form-group reveal">
+                    <label for="service">Service Required *</label>
+                    <select id="service" name="service" required>
+                        <option value="" disabled selected>Select a service…</option>
+                        <option value="Portrait Photography">📸 Portrait Photography</option>
+                        <option value="Event Coverage">🎉 Event Coverage</option>
+                        <option value="Wedding Photography">💍 Wedding Photography</option>
+                        <option value="Cinematic Videography">🎬 Cinematic Videography</option>
+                        <option value="Brand / Commercial">🏢 Brand / Commercial Shoot</option>
+                        <option value="Documentary Project">🌍 Documentary Project</option>
+                        <option value="Social Media Content">📱 Social Media Content</option>
+                        <option value="Other">💬 Other (will describe below)</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group reveal">
+                        <label for="eventDate">Date of Event / Session *</label>
+                        <input type="date" id="eventDate" name="eventDate" required />
+                    </div>
+                    <div class="form-group reveal reveal-delay-1">
+                        <label for="eventTime">Preferred Time</label>
+                        <select id="eventTime" name="eventTime">
+                            <option value="" disabled selected>Select time…</option>
+                            <option value="Morning (7h – 12h)">Morning (7h – 12h)</option>
+                            <option value="Afternoon (12h – 17h)">Afternoon (12h – 17h)</option>
+                            <option value="Evening (17h – 21h)">Evening (17h – 21h)</option>
+                            <option value="Flexible / to discuss">Flexible / to discuss</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group reveal">
+                    <label for="location">Shooting Location</label>
+                    <input type="text" id="location" name="location"
+                        placeholder="e.g. Plateau, Almadies, Ngor, or describe…" />
+                </div>
+
+                <div class="form-group reveal">
+                    <label for="budget">Approximate Budget</label>
+                    <select id="budget" name="budget">
+                        <option value="" disabled selected>Select range…</option>
+                        <option value="Moins de 50 000 FCFA">Moins de 50 000 FCFA</option>
+                        <option value="50 000 – 150 000 FCFA">50 000 – 150 000 FCFA</option>
+                        <option value="150 000 – 300 000 FCFA">150 000 – 300 000 FCFA</option>
+                        <option value="300 000 FCFA et plus">300 000 FCFA et plus</option>
+                        <option value="À discuter">À discuter</option>
+                    </select>
+                </div>
+
+                <div class="form-group reveal">
+                    <label for="message">Additional Details / Vision</label>
+                    <textarea id="message" name="message" rows="4"
+                        placeholder="Describe the mood, theme, number of people, specific ideas or anything else…"></textarea>
+                </div>
+
+                <!-- WhatsApp send button -->
+                <div class="reveal">
+                    <button type="submit" class="btn-whatsapp" id="waSubmitBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="#000">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                        </svg>
+                        Send Booking on WhatsApp
+                    </button>
+                    <p class="form-note">
+                        Clicking will open <strong>WhatsApp</strong> with your booking details pre-filled.<br>
+                        Just hit <strong>Send</strong> — no extra typing needed.
+                    </p>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- ══════════════════════════════════════════════════════════
+     MAP — Dakar, Sénégal (OpenStreetMap embed — works offline-friendly)
+══════════════════════════════════════════════════════════ -->
+    <div class="map-section" aria-label="Location map — Dakar, Sénégal">
+        <iframe title="Dakar Sénégal map"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-17.5495%2C14.6580%2C-17.4073%2C14.7630&layer=mapnik&marker=14.7167%2C-17.4677"
+            loading="lazy" allowfullscreen></iframe>
+        <div class="map-tag">
+            <span>📍</span>
+            <span>Dakar, Sénégal — Disponible partout au Sénégal</span>
+        </div>
+        <a class="map-open-link"
+            href="https://www.openstreetmap.org/?mlat=14.7167&mlon=-17.4677#map=13/14.7167/-17.4677" target="_blank"
+            rel="noopener" aria-label="Open full map">Open full map ↗</a>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════════════════════ -->
+    <section class="faq-section">
+        <div class="section-label reveal"><span>FAQ</span></div>
+        <h2 class="section-title reveal">Common <em>Questions</em></h2>
+        <div class="faq-grid">
+            <div class="faq-item reveal">
+                <p class="faq-q">Combien de temps à l'avance réserver ?</p>
+                <p class="faq-a">Pour les événements, 2–4 semaines à l'avance sont recommandées. Pour les séances
+                    portrait, souvent possible en quelques jours selon disponibilité.</p>
+            </div>
+            <div class="faq-item reveal reveal-delay-1">
+                <p class="faq-q">Vous déplacez-vous en dehors de Dakar ?</p>
+                <p class="faq-a">Oui, Mukiza Pascal est disponible partout au Sénégal et en Afrique de l'Ouest. Les
+                    frais de déplacement sont ajoutés selon la destination.</p>
+            </div>
+            <div class="faq-item reveal reveal-delay-2">
+                <p class="faq-q">Délai de livraison des photos / vidéos ?</p>
+                <p class="faq-a">Les photos de portrait sont livrées sous 5–7 jours via galerie privée en ligne. Les
+                    vidéos prennent 2–3 semaines selon la durée et le montage.</p>
+            </div>
+            <div class="faq-item reveal reveal-delay-3">
+                <p class="faq-q">Quels sont les modes de paiement ?</p>
+                <p class="faq-a">Paiement via Orange Money, Wave, virement bancaire ou espèces. Un acompte de 40% est
+                    requis à la réservation, solde le jour du shoot.</p>
+            </div>
+            <div class="faq-item reveal">
+                <p class="faq-q">Le retouche est-elle incluse ?</p>
+                <p class="faq-a">Oui, toutes les photos livrées sont retouchées professionnellement. Des retouches
+                    avancées supplémentaires peuvent être demandées à tarif additionnel.</p>
+            </div>
+            <div class="faq-item reveal reveal-delay-1">
+                <p class="faq-q">Travaillez-vous le week-end ?</p>
+                <p class="faq-a">Absolument, le week-end est souvent le moment idéal pour les événements et portraits.
+                    Contactez-nous pour vérifier les disponibilités sur le calendrier.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <h3>Pascal<span>.</span></h3>
+                <p>Photographie cinématique et vidéographie à Dakar, Sénégal. Disponible dans toute l'Afrique de
+                    l'Ouest.</p>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social" aria-label="Instagram">&#9426;</a>
+                    <a href="#" class="footer-social" aria-label="YouTube">&#9654;</a>
+                    <a href="#" class="footer-social" aria-label="TikTok">&#9733;</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navigate</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="contact.html">Portraits</a></li>
+                    <li><a href="contact.html">Événements</a></li>
+                    <li><a href="contact.html">Vidéographie</a></li>
+                    <li><a href="contact.html">Documentaires</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+221762436893">+221 762 436 893</a></li>
+                    <li><a href="https://wa.me/221762436893" target="_blank">WhatsApp</a></li>
+                    <li><a href="#">Dakar, Sénégal</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">&copy; 2024 Mukiza Pascal Photography. Tous droits réservés.</p>
+            <p class="footer-copy">Dakar, Sénégal 🇸🇳</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        /* ── WhatsApp Booking Form ── */
+        document.getElementById('bookingForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const service = document.getElementById('service').value;
+            const date = document.getElementById('eventDate').value;
+            const time = document.getElementById('eventTime').value;
+            const loc = document.getElementById('location').value.trim();
+            const budget = document.getElementById('budget').value;
+            const msg = document.getElementById('message').value.trim();
+
+            // Validate required fields
+            if (!name || !phone || !service || !date) {
+                alert('Please fill in: Your Name, Phone, Service and Event Date.');
+                return;
+            }
+
+            // Format date nicely
+            let formattedDate = date;
+            try {
+                formattedDate = new Date(date).toLocaleDateString('fr-SN', {
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+                });
+            } catch (e) { }
+
+            // Build the WhatsApp message
+            const lines = [
+                '👋 *Nouvelle demande de réservation*',
+                '━━━━━━━━━━━━━━━━━━━',
+                `👤 *Nom :* ${name}`,
+                `📞 *Contact :* ${phone}`,
+                `🎯 *Service :* ${service}`,
+                `📅 *Date :* ${formattedDate}`,
+                time ? `⏰ *Heure :* ${time}` : null,
+                loc ? `📍 *Lieu :* ${loc}` : null,
+                budget ? `💰 *Budget :* ${budget}` : null,
+                msg ? `💬 *Détails :*\n${msg}` : null,
+                '━━━━━━━━━━━━━━━━━━━',
+                '_(envoyé via mukizapascal.com)_'
+            ].filter(Boolean).join('\n');
+
+            const waUrl = 'https://wa.me/221762436893?text=' + encodeURIComponent(lines);
+            window.open(waUrl, '_blank');
+        });
+    </script>
+</body>
+
+</html>

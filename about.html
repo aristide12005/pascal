@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — Pascal Mukiza Photography</title>
+    <meta name="description"
+        content="Learn about Pascal Mukiza, a cinematic photographer and filmmaker from Rwanda with a passion for visual storytelling." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+        /* ── About-page specifics ── */
+        .about-full-hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+
+        .about-full-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            filter: brightness(0.45);
+        }
+
+        .about-full-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                    rgba(0, 0, 0, 0.55) 0%,
+                    rgba(0, 0, 0, 0.1) 60%,
+                    rgba(0, 0, 0, 0.4) 100%);
+        }
+
+        .about-full-hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 clamp(24px, 7vw, 120px) 80px;
+            max-width: 800px;
+        }
+
+        /* Two-col philosophy */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        @media(max-width:900px) {
+            .two-col {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* Image gallery row */
+        .about-gallery-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            padding: 0;
+        }
+
+        .agr-item {
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .agr-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: block;
+        }
+
+        .agr-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .agr-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .agr-item:hover::after {
+            opacity: 1;
+        }
+
+        @media(max-width:768px) {
+            .about-gallery-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:480px) {
+            .about-gallery-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Quote pull section */
+        .pull-quote {
+            background: var(--charcoal);
+            padding: clamp(60px, 10vw, 130px) clamp(24px, 10vw, 160px);
+            text-align: center;
+            border-top: 1px solid rgba(201, 169, 110, 0.12);
+            border-bottom: 1px solid rgba(201, 169, 110, 0.12);
+        }
+
+        .pull-quote blockquote {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 4vw, 3rem);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--white);
+            line-height: 1.4;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pull-quote blockquote::before {
+            content: '\201C';
+            color: var(--gold);
+        }
+
+        .pull-quote blockquote::after {
+            content: '\201D';
+            color: var(--gold);
+        }
+
+        .pull-quote cite {
+            display: block;
+            margin-top: 32px;
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-style: normal;
+            font-family: var(--font-sans);
+        }
+
+        /* Skills bars */
+        .skills-list {
+            margin-top: 40px;
+        }
+
+        .skill-item {
+            margin-bottom: 28px;
+        }
+
+        .skill-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .skill-name {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--silver);
+        }
+
+        .skill-pct {
+            font-size: 0.72rem;
+            color: var(--gold);
+            font-family: var(--font-display);
+        }
+
+        .skill-bar {
+            height: 2px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 1px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--gold-dim), var(--gold));
+            width: 0;
+            border-radius: 1px;
+            transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .skill-fill.animated {
+            width: var(--pct);
+        }
+
+        /* Gear section */
+        .gear-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2px;
+            margin-top: 60px;
+        }
+
+        .gear-card {
+            background: var(--dark);
+            padding: 36px 32px;
+            border-top: 2px solid transparent;
+            transition: border-color var(--transition-fast), background var(--transition-fast);
+        }
+
+        .gear-card:hover {
+            border-top-color: var(--gold);
+            background: var(--mid);
+        }
+
+        .gear-emoji {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .gear-name {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+
+        .gear-desc {
+            font-size: 0.75rem;
+            color: var(--dust);
+            line-height: 1.7;
+        }
+
+        /* Awards */
+        .award-list {
+            margin-top: 48px;
+        }
+
+        .award-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            padding: 28px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .award-year {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--gold);
+            font-weight: 700;
+            min-width: 60px;
+            padding-top: 2px;
+        }
+
+        .award-title {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            font-style: italic;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .award-org {
+            font-size: 0.75rem;
+            color: var(--dust);
+            letter-spacing: 0.1em;
+        }
+
+        /* CTA strip */
+        .cta-strip {
+            background: var(--gold);
+            padding: clamp(60px, 8vw, 100px) clamp(24px, 7vw, 120px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .cta-strip h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--black);
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .btn-dark {
+            background: var(--black);
+            color: var(--white);
+            border: 1px solid var(--black);
+            padding: 18px 48px;
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            border-radius: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-dark:hover {
+            background: transparent;
+            color: var(--black);
+            border-color: var(--black);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor"></div>
+    <div class="cursor-ring"></div>
+    <div class="page-transition"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav scrolled" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="nav-logo">Pascal<span>.</span></a>
+        <ul class="nav-links" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" class="nav-cta">Let's Talk</a></li>
+        </ul>
+        <button class="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu" role="dialog">
+        <a href="index.html">Home</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+     FULL HERO
+══════════════════════════════════════════════════════════ -->
+    <header class="about-full-hero" aria-label="About page hero">
+        <img class="about-full-bg" src="mukiza_pascal/mukiza_pascal_1726913514_3461923937971526219_6975249353.jpg"
+            alt="Pascal Mukiza portrait" />
+        <div class="about-full-hero-content">
+            <div class="section-label"><span>The Photographer</span></div>
+            <h1 class="section-title" style="font-size: clamp(3rem,9vw,7rem); margin-bottom: 24px;">
+                Pascal<br><em>Mukiza</em>
+            </h1>
+            <p
+                style="font-family: var(--font-serif); font-style: italic; font-size: clamp(1rem,2.5vw,1.3rem); color: var(--silver); max-width: 500px; line-height: 1.8;">
+                Photographe · Vidéaste · Conteur Visuel<br>Basé à Dakar, Sénégal
+            </p>
+        </div>
+    </header>
+
+    <!-- ══════════════════════════════════════════════════════════
+     PULL QUOTE
+══════════════════════════════════════════════════════════ -->
+    <div class="pull-quote">
+        <blockquote> Photography is not about capturing what exists — it is about revealing what is felt.</blockquote>
+        <cite>— Pascal Mukiza</cite>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+     BIO + SKILLS
+══════════════════════════════════════════════════════════ -->
+    <section>
+        <div class="two-col">
+            <div class="reveal">
+                <div class="section-label"><span>Biography</span></div>
+                <h2 class="section-title">A Life Behind<br>the <em>Lens</em></h2>
+                <p style="color: var(--dust); font-size: 0.9rem; line-height: 1.9; margin-bottom: 20px;">
+                    Pascal Mukiza discovered photography not as a career but as a calling — a way of listening to the
+                    world with his eyes. Growing up in Rwanda, he was surrounded by a landscape of extraordinary
+                    contrast: lush hills and complex humanity, celebration and resilience.
+                </p>
+                <p style="color: var(--dust); font-size: 0.9rem; line-height: 1.9; margin-bottom: 20px;">
+                    His work spans intimate portrait sessions, large-scale event coverage, and deeply personal
+                    documentary projects. Whether shooting a street corner in Kigali or a gala hall, Pascal brings the
+                    same quiet attention — the belief that every scene deserves to be witnessed honestly.
+                </p>
+                <p style="color: var(--dust); font-size: 0.9rem; line-height: 1.9;">
+                    Over the years his imagery has circulated through brand campaigns, editorial features, and social
+                    platforms, resonating with audiences far beyond Rwanda. But for Pascal, the real measure of success
+                    is simple: did the photograph make someone feel something?
+                </p>
+            </div>
+
+            <div class="reveal reveal-delay-2">
+                <div class="section-label" style="margin-top: 16px;"><span>Expertise</span></div>
+                <h3 class="section-title" style="font-size: 2rem; margin-bottom: 8px;">Skills &amp; <em>Craft</em></h3>
+                <div class="skills-list" id="skillsList">
+                    <div class="skill-item">
+                        <div class="skill-top"><span class="skill-name">Portrait Photography</span><span
+                                class="skill-pct">96%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="--pct: 96%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-top"><span class="skill-name">Cinematic Videography</span><span
+                                class="skill-pct">90%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="--pct: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-top"><span class="skill-name">Documentary Storytelling</span><span
+                                class="skill-pct">94%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="--pct: 94%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-top"><span class="skill-name">Event &amp; Commercial</span><span
+                                class="skill-pct">88%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="--pct: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-top"><span class="skill-name">Color Grading &amp; Post</span><span
+                                class="skill-pct">85%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="--pct: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+     IMAGE GALLERY ROW
+══════════════════════════════════════════════════════════ -->
+    <div class="about-gallery-row">
+        <div class="agr-item">
+            <img src="mukiza_pascal/mukiza_pascal_1643799022_2764709039692981341_6975249353.jpg" alt="Pascal at work"
+                loading="lazy" />
+        </div>
+        <div class="agr-item">
+            <img src="pascal_multimedia/pascal_multimedia_1754082978_3689837908396968599_76574608278.jpg"
+                alt="Event photography" loading="lazy" />
+        </div>
+        <div class="agr-item">
+            <img src="pascal_multimedia/pascal_multimedia_1754082978_3689837909286156718_76574608278.jpg"
+                alt="Photography" loading="lazy" />
+        </div>
+        <div class="agr-item">
+            <img src="mukiza_pascal/mukiza_pascal_1643572241_2762806665969766685_6975249353.jpg"
+                alt="Pascal photography" loading="lazy" />
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+     PHILOSOPHY
+══════════════════════════════════════════════════════════ -->
+    <section class="philosophy">
+        <div class="section-label reveal"><span>Philosophy</span></div>
+        <h2 class="section-title reveal">How I <em>See</em></h2>
+        <div class="philosophy-grid">
+            <div class="phil-card reveal">
+                <span class="phil-num">01</span>
+                <h3 class="phil-title">Patience over Perfection</h3>
+                <p class="phil-desc">The decisive moment cannot be staged. I wait — sometimes for hours — for that
+                    instant when light, expression, and emotion converge naturally.</p>
+            </div>
+            <div class="phil-card reveal reveal-delay-1">
+                <span class="phil-num">02</span>
+                <h3 class="phil-title">People First</h3>
+                <p class="phil-desc">Every subject carries a universe of experience. My job is to create enough trust
+                    that their authentic self steps forward into the frame.</p>
+            </div>
+            <div class="phil-card reveal reveal-delay-2">
+                <span class="phil-num">03</span>
+                <h3 class="phil-title">Light as Language</h3>
+                <p class="phil-desc">I think of light not as a tool but as a collaborative partner — one that shapes
+                    mood, depth, and meaning more powerfully than any lens.</p>
+            </div>
+            <div class="phil-card reveal reveal-delay-3">
+                <span class="phil-num">04</span>
+                <h3 class="phil-title">Story over Spectacle</h3>
+                <p class="phil-desc">A technically perfect image that says nothing is worthless. I seek meaning before
+                    aesthetics, always asking: what truth does this photograph tell?</p>
+            </div>
+            <div class="phil-card reveal reveal-delay-1">
+                <span class="phil-num">05</span>
+                <h3 class="phil-title">Roots &amp; Vision</h3>
+                <p class="phil-desc">My African heritage informs every frame I shoot — its colors, its energy, its
+                    stories. I carry Rwanda into every project, wherever in the world it takes me.</p>
+            </div>
+            <div class="phil-card reveal reveal-delay-2">
+                <span class="phil-num">06</span>
+                <h3 class="phil-title">Continuous Growth</h3>
+                <p class="phil-desc">The greatest photographers never stop studying. I invest in workshops, in books, in
+                    conversations with peers, and in simply looking at the world with fresh eyes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+     TIMELINE
+══════════════════════════════════════════════════════════ -->
+    <section style="background: var(--deep);">
+        <div class="section-label reveal"><span>Journey</span></div>
+        <h2 class="section-title reveal">The <em>Timeline</em></h2>
+        <div class="timeline reveal">
+            <div class="timeline-item">
+                <span class="tl-year">2021</span>
+                <div class="tl-line"></div>
+                <div class="tl-content">
+                    <h4 class="tl-role">First Camera, First Frame</h4>
+                    <p class="tl-desc">Picked up photography seriously for the first time. Shot portraits of friends and
+                        family, immediately captivated by the ability to freeze emotion in silver light.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <span class="tl-year">2022</span>
+                <div class="tl-line"></div>
+                <div class="tl-content">
+                    <h4 class="tl-role">Into Video &amp; Documentary</h4>
+                    <p class="tl-desc">Expanded into videography and started exploring short documentary storytelling.
+                        Shot community stories across Kigali, developing a signature cinematic style.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <span class="tl-year">2023</span>
+                <div class="tl-line"></div>
+                <div class="tl-content">
+                    <h4 class="tl-role">Commercial &amp; Events</h4>
+                    <p class="tl-desc">Began covering high-profile events and corporate campaigns. Built a reputation
+                        for reliability, artistic quality, and the ability to capture authentic emotion in any setting.
+                    </p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <span class="tl-year">2024</span>
+                <div class="tl-line"></div>
+                <div class="tl-content">
+                    <h4 class="tl-role">Regional Recognition</h4>
+                    <p class="tl-desc">Work published and shared across East Africa, reaching audiences in multiple
+                        countries. Launched Pascal Multimedia as a full creative studio offering photography, film, and
+                        visual content.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+     GEAR
+══════════════════════════════════════════════════════════ -->
+    <section style="background: var(--charcoal);">
+        <div class="section-label reveal"><span>Equipment</span></div>
+        <h2 class="section-title reveal">The <em>Kit</em></h2>
+        <p class="section-desc reveal">Every great image starts with the right tools — but it ends with the eye behind
+            them.</p>
+        <div class="gear-grid">
+            <div class="gear-card reveal">
+                <span class="gear-emoji">📷</span>
+                <h4 class="gear-name">Sony A7 IV</h4>
+                <p class="gear-desc">Primary mirrorless body for stills and video, delivering stunning low-light
+                    performance.</p>
+            </div>
+            <div class="gear-card reveal reveal-delay-1">
+                <span class="gear-emoji">🔭</span>
+                <h4 class="gear-name">85mm f/1.4 GM</h4>
+                <p class="gear-desc">The portrait lens — creamy bokeh, razor-sharp rendering, and the reach to compress
+                    backgrounds beautifully.</p>
+            </div>
+            <div class="gear-card reveal reveal-delay-2">
+                <span class="gear-emoji">🎞️</span>
+                <h4 class="gear-name">35mm f/1.8 G</h4>
+                <p class="gear-desc">Street, documentary, events — this fast prime sees the world the way the human eye
+                    does.</p>
+            </div>
+            <div class="gear-card reveal reveal-delay-3">
+                <span class="gear-emoji">🎬</span>
+                <h4 class="gear-name">DJI Ronin-S</h4>
+                <p class="gear-desc">Cinema-smooth stabilization for video work, capable of both dynamic movement and
+                    silky locked-off shots.</p>
+            </div>
+            <div class="gear-card reveal">
+                <span class="gear-emoji">💡</span>
+                <h4 class="gear-name">Aputure 300d II</h4>
+                <p class="gear-desc">Powerful LED for location lighting — enough punch to balance bright daylight or
+                    sculpt a dramatic interior.</p>
+            </div>
+            <div class="gear-card reveal reveal-delay-1">
+                <span class="gear-emoji">🖥️</span>
+                <h4 class="gear-name">DaVinci Resolve</h4>
+                <p class="gear-desc">Primary post-production suite for both photo retouching and cinematic color grading
+                    of film projects.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+     AWARDS
+══════════════════════════════════════════════════════════ -->
+    <section>
+        <div class="two-col">
+            <div>
+                <div class="section-label reveal"><span>Recognition</span></div>
+                <h2 class="section-title reveal">Awards &amp;<br><em>Features</em></h2>
+                <p class="section-desc reveal" style="max-width: 420px;">
+                    Honored to have had my work recognized by peers, organizations, and publications across the
+                    continent.
+                </p>
+            </div>
+            <div class="award-list reveal">
+                <div class="award-item">
+                    <span class="award-year">2024</span>
+                    <div>
+                        <h4 class="award-title">East Africa Photography Collective — Featured Artist</h4>
+                        <span class="award-org">East Africa Photography Collective</span>
+                    </div>
+                </div>
+                <div class="award-item">
+                    <span class="award-year">2024</span>
+                    <div>
+                        <h4 class="award-title">Rwanda Creative Excellence Nominee</h4>
+                        <span class="award-org">Rwanda Arts Council</span>
+                    </div>
+                </div>
+                <div class="award-item">
+                    <span class="award-year">2023</span>
+                    <div>
+                        <h4 class="award-title">Best Documentary Short — Kigali Film Festival</h4>
+                        <span class="award-org">Kigali International Film Festival</span>
+                    </div>
+                </div>
+                <div class="award-item">
+                    <span class="award-year">2022</span>
+                    <div>
+                        <h4 class="award-title">Rising Talent in Visual Storytelling</h4>
+                        <span class="award-org">African Creatives Magazine</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+     CTA STRIP
+══════════════════════════════════════════════════════════ -->
+    <div class="cta-strip">
+        <h2>Ready to create<br><em>something beautiful?</em></h2>
+        <a href="contact.html" class="btn-dark">Book a Session</a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <h3>Pascal<span>.</span></h3>
+                <p>Photographie & vidéographie cinématique à Dakar, Sénégal.</p>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social" aria-label="Instagram">&#9426;</a>
+                    <a href="#" class="footer-social" aria-label="YouTube">&#9654;</a>
+                    <a href="#" class="footer-social" aria-label="LinkedIn">&#9670;</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navigate</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="contact.html">Portraits</a></li>
+                    <li><a href="contact.html">Videography</a></li>
+                    <li><a href="contact.html">Events</a></li>
+                    <li><a href="contact.html">Documentary</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+221762436893">+221 762 436 893</a></li>
+                    <li><a href="https://wa.me/221762436893" target="_blank">WhatsApp</a></li>
+                    <li><a href="#">Dakar, Sénégal 🇸🇳</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">&copy; 2024 Mukiza Pascal Photography. Tous droits réservés.</p>
+            <p class="footer-copy">Dakar, Sénégal 🇸🇳</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Animate skill bars on scroll
+        const skillsFills = document.querySelectorAll('.skill-fill');
+        const skillsObs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    skillsObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        skillsFills.forEach(f => skillsObs.observe(f));
+    </script>
+</body>
+
+</html>

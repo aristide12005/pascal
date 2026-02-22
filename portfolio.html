@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Pascal Mukiza Photography</title>
+    <meta name="description"
+        content="Browse Pascal Mukiza's complete photography and filmmaking portfolio — portraits, documentary, events, and cinematic videos." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+        .gallery-item {
+            position: relative;
+        }
+
+        .video-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(201, 169, 110, 0.4);
+            color: var(--gold);
+            font-size: 0.58rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 1px;
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor"></div>
+    <div class="cursor-ring"></div>
+    <div class="page-transition"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="nav-logo">Pascal<span>.</span></a>
+        <ul class="nav-links" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" class="nav-cta">Let's Talk</a></li>
+        </ul>
+        <button class="hamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu" role="dialog">
+        <a href="index.html">Home</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- PORTFOLIO HERO -->
+    <header class="gallery-hero" aria-label="Portfolio header">
+        <img class="gallery-hero-bg" src="mukiza_pascal/mukiza_pascal_1726913514_3461923937971564650_6975249353.jpg"
+            alt="Portfolio background" />
+        <div class="gallery-hero-content">
+            <div class="section-label"><span>Complete Works</span></div>
+            <h1 class="section-title" style="font-size: clamp(3rem,8vw,6rem);">The <em>Portfolio</em></h1>
+            <p
+                style="color: var(--silver); font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; margin-top: 16px;">
+                Photography · Videography · Documentary
+            </p>
+        </div>
+    </header>
+
+    <!-- FILTER TABS -->
+    <div class="gallery-filters" role="tablist" aria-label="Gallery filters">
+        <button class="filter-btn active" data-filter="all" role="tab">All</button>
+        <button class="filter-btn" data-filter="portrait" role="tab">Portraits</button>
+        <button class="filter-btn" data-filter="documentary" role="tab">Documentary</button>
+        <button class="filter-btn" data-filter="events" role="tab">Events</button>
+        <button class="filter-btn" data-filter="video" role="tab">Film</button>
+    </div>
+
+    <!-- MASONRY GALLERY — all 52 assets -->
+    <main class="gallery-grid" id="gallery" aria-label="Photo and video gallery">
+
+        <!-- VIDEOS -->
+        <div class="gallery-item reveal" data-category="video"
+            data-src="mukiza_pascal/mukiza_pascal_1642710988_2755581917744285348_6975249353.mp4" data-type="video">
+            <video src="mukiza_pascal/mukiza_pascal_1642710988_2755581917744285348_6975249353.mp4" muted loop
+                playsinline></video>
+            <div class="item-overlay">
+                <div class="icon">&#9654;</div>
+            </div>
+            <span class="video-badge">Film</span>
+        </div>
+
+        <div class="gallery-item reveal" data-category="video"
+            data-src="mukiza_pascal/mukiza_pascal_1639496491_2728616776450736343_6975249353.mp4" data-type="video">
+            <video src="mukiza_pascal/mukiza_pascal_1639496491_2728616776450736343_6975249353.mp4" muted loop
+                playsinline></video>
+            <div class="item-overlay">
+                <div class="icon">&#9654;</div>
+            </div>
+            <span class="video-badge">Film</span>
+        </div>
+
+        <div class="gallery-item reveal" data-category="video"
+            data-src="mukiza_pascal/mukiza_pascal_1640116366_2733816652035675673_6975249353.mp4" data-type="video">
+            <video src="mukiza_pascal/mukiza_pascal_1640116366_2733816652035675673_6975249353.mp4" muted loop
+                playsinline></video>
+            <div class="item-overlay">
+                <div class="icon">&#9654;</div>
+            </div>
+            <span class="video-badge">Film</span>
+        </div>
+
+        <div class="gallery-item reveal" data-category="video"
+            data-src="mukiza_pascal/mukiza_pascal_1638168302_2717475111411178332_6975249353.mp4" data-type="video">
+            <video src="mukiza_pascal/mukiza_pascal_1638168302_2717475111411178332_6975249353.mp4" muted loop
+                playsinline></video>
+            <div class="item-overlay">
+                <div class="icon">&#9654;</div>
+            </div>
+            <span class="video-badge">Film</span>
+        </div>
+
+        <div class="gallery-item reveal" data-category="video"
+            data-src="mukiza_pascal/mukiza_pascal_1637509631_2711949774925460881_6975249353.mp4" data-type="video">
+            <video src="mukiza_pascal/mukiza_pascal_1637509631_2711949774925460881_6975249353.mp4" muted loop
+                playsinline></video>
+            <div class="item-overlay">
+                <div class="icon">&#9654;</div>
+            </div>
+            <span class="video-badge">Film</span>
+        </div>
+
+        <!-- PORTRAIT / MUKIZA_PASCAL IMAGES -->
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="mukiza_pascal/mukiza_pascal_1726913514_3461923937971526219_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1726913514_3461923937971526219_6975249353.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="mukiza_pascal/mukiza_pascal_1726913514_3461923937971564650_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1726913514_3461923937971564650_6975249353.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="documentary"
+            data-src="mukiza_pascal/mukiza_pascal_1643799022_2764709039692981341_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1643799022_2764709039692981341_6975249353.jpg" alt="Documentary"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="documentary"
+            data-src="mukiza_pascal/mukiza_pascal_1643572241_2762806665969766685_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1643572241_2762806665969766685_6975249353.jpg" alt="Documentary"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="mukiza_pascal/mukiza_pascal_1643161366_2759359996220788006_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1643161366_2759359996220788006_6975249353.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="mukiza_pascal/mukiza_pascal_1643161366_2759359996237639646_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1643161366_2759359996237639646_6975249353.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="documentary"
+            data-src="mukiza_pascal/mukiza_pascal_1643161170_2759358355191095538_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1643161170_2759358355191095538_6975249353.jpg" alt="Documentary"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="documentary"
+            data-src="mukiza_pascal/mukiza_pascal_1643161170_2759358355224487591_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1643161170_2759358355224487591_6975249353.jpg" alt="Documentary"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="mukiza_pascal/mukiza_pascal_1642973807_2757786633611087891_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1642973807_2757786633611087891_6975249353.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="mukiza_pascal/mukiza_pascal_1642781216_2756171058492001816_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1642781216_2756171058492001816_6975249353.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="documentary"
+            data-src="mukiza_pascal/mukiza_pascal_1642512442_2753916424218057346_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1642512442_2753916424218057346_6975249353.jpg" alt="Documentary"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="documentary"
+            data-src="mukiza_pascal/mukiza_pascal_1642512930_2753920521071533622_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1642512930_2753920521071533622_6975249353.jpg" alt="Documentary"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="mukiza_pascal/mukiza_pascal_1641315537_2743876057141830808_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1641315537_2743876057141830808_6975249353.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="mukiza_pascal/mukiza_pascal_1641205011_2742948903022637878_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1641205011_2742948903022637878_6975249353.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="documentary"
+            data-src="mukiza_pascal/mukiza_pascal_1640991358_2741156653644956507_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1640991358_2741156653644956507_6975249353.jpg" alt="Documentary"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="documentary"
+            data-src="mukiza_pascal/mukiza_pascal_1640991358_2741156653653485422_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1640991358_2741156653653485422_6975249353.jpg" alt="Documentary"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="mukiza_pascal/mukiza_pascal_1640333224_2735635825071432850_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1640333224_2735635825071432850_6975249353.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="mukiza_pascal/mukiza_pascal_1640333224_2735635825079730611_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1640333224_2735635825079730611_6975249353.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="mukiza_pascal/mukiza_pascal_1640333224_2735635825088102564_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1640333224_2735635825088102564_6975249353.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="mukiza_pascal/mukiza_pascal_1640333224_2735635825214063802_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1640333224_2735635825214063802_6975249353.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="mukiza_pascal/mukiza_pascal_1640166529_2734237483795908721_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1640166529_2734237483795908721_6975249353.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="mukiza_pascal/mukiza_pascal_1640166529_2734237483955139488_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1640166529_2734237483955139488_6975249353.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="mukiza_pascal/mukiza_pascal_1640106448_2733733487124182036_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1640106448_2733733487124182036_6975249353.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="mukiza_pascal/mukiza_pascal_1640000414_2732844011117415575_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1640000414_2732844011117415575_6975249353.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="documentary"
+            data-src="mukiza_pascal/mukiza_pascal_1639748316_2730729254355565901_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1639748316_2730729254355565901_6975249353.jpg" alt="Documentary"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="mukiza_pascal/mukiza_pascal_1638172099_2717506989045626331_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1638172099_2717506989045626331_6975249353.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="documentary"
+            data-src="mukiza_pascal/mukiza_pascal_1637703694_2713577728742831867_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1637703694_2713577728742831867_6975249353.jpg" alt="Documentary"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="documentary"
+            data-src="mukiza_pascal/mukiza_pascal_1637703694_2713577728759622062_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1637703694_2713577728759622062_6975249353.jpg" alt="Documentary"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="mukiza_pascal/mukiza_pascal_1637581653_2712553969023380060_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1637581653_2712553969023380060_6975249353.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="mukiza_pascal/mukiza_pascal_1637581653_2712553969031681537_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1637581653_2712553969031681537_6975249353.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="documentary"
+            data-src="mukiza_pascal/mukiza_pascal_1676929431_3042627058865772433_6975249353.webp" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1676929431_3042627058865772433_6975249353.webp" alt="Documentary"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="mukiza_pascal/mukiza_pascal_1644096252_2767202385959222343_6975249353.jpg" data-type="image">
+            <img src="mukiza_pascal/mukiza_pascal_1644096252_2767202385959222343_6975249353.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <!-- PASCAL MULTIMEDIA IMAGES -->
+        <div class="gallery-item reveal" data-category="events"
+            data-src="pascal_multimedia/pascal_multimedia_1754079907_3689812153894164355_76574608278.jpg"
+            data-type="image">
+            <img src="pascal_multimedia/pascal_multimedia_1754079907_3689812153894164355_76574608278.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="pascal_multimedia/pascal_multimedia_1754079907_3689812154237947665_76574608278.jpg"
+            data-type="image">
+            <img src="pascal_multimedia/pascal_multimedia_1754079907_3689812154237947665_76574608278.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="pascal_multimedia/pascal_multimedia_1754079907_3689812154254805542_76574608278.jpg"
+            data-type="image">
+            <img src="pascal_multimedia/pascal_multimedia_1754079907_3689812154254805542_76574608278.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="pascal_multimedia/pascal_multimedia_1754082978_3689837908153753549_76574608278.jpg"
+            data-type="image">
+            <img src="pascal_multimedia/pascal_multimedia_1754082978_3689837908153753549_76574608278.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="pascal_multimedia/pascal_multimedia_1754082978_3689837908212433667_76574608278.jpg"
+            data-type="image">
+            <img src="pascal_multimedia/pascal_multimedia_1754082978_3689837908212433667_76574608278.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="pascal_multimedia/pascal_multimedia_1754082978_3689837908254285560_76574608278.jpg"
+            data-type="image">
+            <img src="pascal_multimedia/pascal_multimedia_1754082978_3689837908254285560_76574608278.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="portrait"
+            data-src="pascal_multimedia/pascal_multimedia_1754082978_3689837908254485624_76574608278.jpg"
+            data-type="image">
+            <img src="pascal_multimedia/pascal_multimedia_1754082978_3689837908254485624_76574608278.jpg" alt="Portrait"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="pascal_multimedia/pascal_multimedia_1754082978_3689837908262688443_76574608278.jpg"
+            data-type="image">
+            <img src="pascal_multimedia/pascal_multimedia_1754082978_3689837908262688443_76574608278.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="pascal_multimedia/pascal_multimedia_1754082978_3689837908396968599_76574608278.jpg"
+            data-type="image">
+            <img src="pascal_multimedia/pascal_multimedia_1754082978_3689837908396968599_76574608278.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="pascal_multimedia/pascal_multimedia_1754082978_3689837908405446035_76574608278.jpg"
+            data-type="image">
+            <img src="pascal_multimedia/pascal_multimedia_1754082978_3689837908405446035_76574608278.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="pascal_multimedia/pascal_multimedia_1754082978_3689837908422263562_76574608278.jpg"
+            data-type="image">
+            <img src="pascal_multimedia/pascal_multimedia_1754082978_3689837908422263562_76574608278.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="pascal_multimedia/pascal_multimedia_1754082978_3689837908808149869_76574608278.jpg"
+            data-type="image">
+            <img src="pascal_multimedia/pascal_multimedia_1754082978_3689837908808149869_76574608278.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="events"
+            data-src="pascal_multimedia/pascal_multimedia_1754082978_3689837909286156718_76574608278.jpg"
+            data-type="image">
+            <img src="pascal_multimedia/pascal_multimedia_1754082978_3689837909286156718_76574608278.jpg" alt="Event"
+                loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="documentary"
+            data-src="pascal_multimedia/pascal_multimedia_1754484787_3693208536475013221_76574608278.jpg"
+            data-type="image">
+            <img src="pascal_multimedia/pascal_multimedia_1754484787_3693208536475013221_76574608278.jpg"
+                alt="Documentary" loading="lazy" />
+            <div class="item-overlay">
+                <div class="icon">&#43;</div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <h3>Pascal<span>.</span></h3>
+                <p>Photographie & vidéographie cinématique à Dakar, Sénégal. Disponible dans toute l'Afrique de l'Ouest.
+                </p>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social" aria-label="Instagram">&#9426;</a>
+                    <a href="#" class="footer-social" aria-label="YouTube">&#9654;</a>
+                    <a href="#" class="footer-social" aria-label="LinkedIn">&#9670;</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navigate</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#">Portraits</a></li>
+                    <li><a href="#">Documentary</a></li>
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#">Film</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+221762436893">+221 762 436 893</a></li>
+                    <li><a href="https://wa.me/221762436893" target="_blank">WhatsApp</a></li>
+                    <li><a href="#">Dakar, Sénégal 🇸🇳</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">&copy; 2024 Mukiza Pascal Photography. Tous droits réservés.</p>
+            <p class="footer-copy">Dakar, Sénégal 🇸🇳</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <button class="lightbox-close" aria-label="Close">&times;</button>
+        <button class="lightbox-prev" aria-label="Previous">&#8592;</button>
+        <div class="lightbox-inner"></div>
+        <button class="lightbox-next" aria-label="Next">&#8594;</button>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Auto-play gallery videos on hover
+        document.querySelectorAll('.gallery-item video').forEach(video => {
+            const item = video.closest('.gallery-item');
+            item.addEventListener('mouseenter', () => video.play().catch(() => { }));
+            item.addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0; });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pascal Mukiza — Photographer & Filmmaker</title>
+  <meta name="description"
+    content="Pascal Mukiza is a cinematic photographer and filmmaker capturing authentic moments with artistic precision. Based in Rwanda." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="styles/main.css" />
+  <style>
+    /* ── Home-specific additions ── */
+    .home-gallery-section {
+      padding: clamp(80px, 12vw, 160px) 0;
+      background: var(--deep);
+    }
+
+    .section-header {
+      padding: 0 clamp(24px, 7vw, 120px);
+      margin-bottom: 60px;
+    }
+
+    .featured-wide {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 400px 320px;
+      gap: 4px;
+      padding: 0 clamp(24px, 7vw, 120px);
+    }
+
+    .featured-wide .fw-item {
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .featured-wide .fw-item:first-child {
+      grid-row: 1 / 3;
+      grid-column: 1 / 2;
+    }
+
+    .featured-wide .fw-item img,
+    .featured-wide .fw-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      display: block;
+    }
+
+    .featured-wide .fw-item:hover img,
+    .featured-wide .fw-item:hover video {
+      transform: scale(1.07);
+    }
+
+    .fw-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .fw-item:hover .fw-overlay {
+      opacity: 1;
+    }
+
+    .fw-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.4s ease;
+    }
+
+    .fw-item:hover .fw-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fw-label span {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--white);
+    }
+
+    /* View all link */
+    .view-all-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 56px;
+    }
+
+    /* Brands / clients */
+    .clients-bar {
+      padding: 60px clamp(24px, 7vw, 120px);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .clients-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .clients-logos {
+      display: flex;
+      justify-content: center;
+      gap: clamp(32px, 6vw, 80px);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .client-name {
+      font-family: var(--font-display);
+      font-size: clamp(0.9rem, 2vw, 1.3rem);
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      transition: color var(--transition-fast);
+      font-style: italic;
+    }
+
+    .client-name:hover {
+      color: var(--gold);
+    }
+
+    @media(max-width:768px) {
+      .featured-wide {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+
+      .featured-wide .fw-item:first-child {
+        grid-row: auto;
+        grid-column: 1 / 3;
+      }
+
+      .featured-wide .fw-item:first-child {
+        height: 300px;
+      }
+    }
+
+    @media(max-width:560px) {
+      .featured-wide {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-wide .fw-item:first-child {
+        grid-column: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Custom cursors -->
+  <div class="cursor"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Page transition overlay -->
+  <div class="page-transition"></div>
+
+  <!-- ══════════════════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════════════════ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">Pascal<span>.</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="nav-cta">Let's Talk</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Open menu" id="hamburgerBtn">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" role="dialog" aria-label="Navigation menu">
+    <a href="index.html">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════ -->
+  <section class="hero" aria-label="Hero section">
+    <!-- Cinematic video background -->
+    <video class="hero-video" src="mukiza_pascal/mukiza_pascal_1642710988_2755581917744285348_6975249353.mp4" autoplay
+      muted loop playsinline poster="mukiza_pascal/mukiza_pascal_1726913514_3461923937971526219_6975249353.jpg"></video>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Photographer &amp; Filmmaker · Rwanda</p>
+      <h1 class="hero-title">Pascal<br><em>Mukiza</em></h1>
+      <p class="hero-subtitle">Capturing the poetry of fleeting moments</p>
+      <div class="hero-actions">
+        <a href="portfolio.html" class="btn btn-primary">View Portfolio</a>
+        <a href="contact.html" class="btn btn-ghost">Book a Session</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     FEATURED GALLERY
+══════════════════════════════════════════════════════════ -->
+  <section class="home-gallery-section" id="featured">
+    <div class="section-header reveal">
+      <div class="section-label"><span>Selected Works</span></div>
+      <h2 class="section-title">Through the<br><em>Lens</em></h2>
+    </div>
+
+    <div class="featured-wide">
+      <!-- Large hero item -->
+      <div class="fw-item strip-item"
+        data-src="mukiza_pascal/mukiza_pascal_1726913514_3461923937971526219_6975249353.jpg" data-type="image">
+        <img src="mukiza_pascal/mukiza_pascal_1726913514_3461923937971526219_6975249353.jpg" alt="Portrait photography"
+          loading="lazy" />
+        <div class="fw-overlay"></div>
+        <div class="fw-label"><span>Narrative Portraits</span></div>
+      </div>
+
+      <div class="fw-item strip-item"
+        data-src="mukiza_pascal/mukiza_pascal_1643799022_2764709039692981341_6975249353.jpg" data-type="image">
+        <img src="mukiza_pascal/mukiza_pascal_1643799022_2764709039692981341_6975249353.jpg" alt="Photography"
+          loading="lazy" />
+        <div class="fw-overlay"></div>
+        <div class="fw-label"><span>Documentary</span></div>
+      </div>
+
+      <div class="fw-item strip-item"
+        data-src="mukiza_pascal/mukiza_pascal_1643572241_2762806665969766685_6975249353.jpg" data-type="image">
+        <img src="mukiza_pascal/mukiza_pascal_1643572241_2762806665969766685_6975249353.jpg" alt="Photography"
+          loading="lazy" />
+        <div class="fw-overlay"></div>
+        <div class="fw-label"><span>Urban Life</span></div>
+      </div>
+
+      <div class="fw-item strip-item"
+        data-src="pascal_multimedia/pascal_multimedia_1754082978_3689837908153753549_76574608278.jpg" data-type="image">
+        <img src="pascal_multimedia/pascal_multimedia_1754082978_3689837908153753549_76574608278.jpg" alt="Photography"
+          loading="lazy" />
+        <div class="fw-overlay"></div>
+        <div class="fw-label"><span>Events</span></div>
+      </div>
+
+      <div class="fw-item strip-item"
+        data-src="pascal_multimedia/pascal_multimedia_1754082978_3689837909286156718_76574608278.jpg" data-type="image">
+        <img src="pascal_multimedia/pascal_multimedia_1754082978_3689837909286156718_76574608278.jpg" alt="Photography"
+          loading="lazy" />
+        <div class="fw-overlay"></div>
+        <div class="fw-label"><span>People</span></div>
+      </div>
+    </div>
+
+    <div class="view-all-row reveal">
+      <a href="portfolio.html" class="btn btn-ghost">Explore Full Portfolio</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     ABOUT PREVIEW
+══════════════════════════════════════════════════════════ -->
+  <section id="about-preview" style="background: var(--charcoal);">
+    <div class="about-preview">
+      <div class="about-img-wrap reveal">
+        <img class="about-img-main" src="mukiza_pascal/mukiza_pascal_1640000414_2732844011117415575_6975249353.jpg"
+          alt="Pascal Mukiza Photographer" loading="lazy" />
+        <img class="about-img-accent" src="mukiza_pascal/mukiza_pascal_1643161366_2759359996220788006_6975249353.jpg"
+          alt="Behind the lens" loading="lazy" />
+        <div class="about-img-badge">Est. 2021</div>
+      </div>
+
+      <div class="about-text reveal reveal-delay-2">
+        <div class="section-label"><span>About Pascal</span></div>
+        <h2 class="section-title">Telling Stories<br>with <em>Light</em></h2>
+        <p class="section-desc">
+          A Rwanda-based visual storyteller who transforms authentic moments into timeless imagery.
+          From intimate portraits to documentary films, every frame is crafted with intention and heart.
+        </p>
+
+        <div class="about-stats">
+          <div>
+            <span class="stat-num" data-count="5" data-suffix="+">5+</span>
+            <span class="stat-label">Years Active</span>
+          </div>
+          <div>
+            <span class="stat-num" data-count="200" data-suffix="+">200+</span>
+            <span class="stat-label">Sessions</span>
+          </div>
+          <div>
+            <span class="stat-num" data-count="12" data-suffix="">12</span>
+            <span class="stat-label">Countries Reached</span>
+          </div>
+        </div>
+
+        <a href="about.html" class="btn btn-primary">My Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     VIDEO REEL
+══════════════════════════════════════════════════════════ -->
+  <section class="reel-section" id="reel" aria-label="Video reel">
+    <div class="reel-video-wrap">
+      <video class="reel-video" src="mukiza_pascal/mukiza_pascal_1639496491_2728616776450736343_6975249353.mp4" muted
+        loop playsinline poster="mukiza_pascal/mukiza_pascal_1639748316_2730729254355565901_6975249353.jpg"></video>
+      <div class="reel-overlay-text">
+        <p>Visual Storytelling</p>
+        <h3>Watch the Reel</h3>
+      </div>
+      <button class="reel-play-btn" aria-label="Play / Pause reel">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════════════════════ -->
+  <section id="services" style="background: var(--deep);">
+    <div class="section-header" style="margin-bottom:0">
+      <div class="section-label reveal"><span>Services</span></div>
+      <h2 class="section-title reveal">What I <em>Offer</em></h2>
+    </div>
+
+    <div class="services-grid" style="margin-top:80px">
+      <div class="service-card reveal">
+        <span class="service-icon">📸</span>
+        <h3 class="service-title">Portrait Photography</h3>
+        <p class="service-desc">Individual and group portraits that capture personality, elegance, and emotion in
+          natural or studio settings.</p>
+        <div class="service-price">From $150 <span>/ session</span></div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <span class="service-icon">🎬</span>
+        <h3 class="service-title">Cinematic Videography</h3>
+        <p class="service-desc">Short films, brand films, and documentary content with cinematic color grading and sound
+          design.</p>
+        <div class="service-price">From $400 <span>/ project</span></div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-icon">🎉</span>
+        <h3 class="service-title">Events Coverage</h3>
+        <p class="service-desc">Conferences, weddings, galas, and cultural events documented with a photojournalist's
+          eye.</p>
+        <div class="service-price">From $250 <span>/ day</span></div>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <span class="service-icon">🌍</span>
+        <h3 class="service-title">Documentary Projects</h3>
+        <p class="service-desc">Long-form documentary photography and film telling the stories that need to be seen by
+          the world.</p>
+        <div class="service-price">Custom <span>pricing</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════════════════ -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-label reveal" style="justify-content:center"><span>Kind Words</span></div>
+    <h2 class="section-title reveal" style="max-width:600px;margin:0 auto 0">What Clients <em>Say</em></h2>
+
+    <div class="testimonials-track">
+      <div class="testimonial-card">
+        <p class="testimonial-quote">Pascal has an extraordinary ability to see beauty where others don't. Our brand
+          campaign photos were absolutely stunning and exceeded every expectation we had.</p>
+        <div class="testimonial-author">
+          <img class="author-avatar"
+            src="pascal_multimedia/pascal_multimedia_1754082978_3689837908254485624_76574608278.jpg" alt="Client" />
+          <div>
+            <span class="author-name">Kalisa Emmanuel</span>
+            <span class="author-role">Brand Director</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-quote">The documentary film Pascal created for our NGO moved people to tears and raised
+          significant funding. His storytelling through the lens is genuinely transformative.</p>
+        <div class="testimonial-author">
+          <img class="author-avatar" src="mukiza_pascal/mukiza_pascal_1643161170_2759358355191095538_6975249353.jpg"
+            alt="Client" />
+          <div>
+            <span class="author-name">Uwimana Solange</span>
+            <span class="author-role">NGO Program Director</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-quote">Every photo from our event tells a story. Pascal captured moments we didn't even
+          notice happening but cherish forever. A true professional and artist.</p>
+        <div class="testimonial-author">
+          <img class="author-avatar" src="mukiza_pascal/mukiza_pascal_1640333224_2735635825071432850_6975249353.jpg"
+            alt="Client" />
+          <div>
+            <span class="author-name">Nzeyimana Patrick</span>
+            <span class="author-role">Event Coordinator</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-quote">Working with Pascal was effortless. He understood our vision instantly and
+          delivered images that perfectly represented our brand identity. We'll book again without hesitation.</p>
+        <div class="testimonial-author">
+          <img class="author-avatar"
+            src="pascal_multimedia/pascal_multimedia_1754079907_3689812153894164355_76574608278.jpg" alt="Client" />
+          <div>
+            <span class="author-name">Ingabire Celestine</span>
+            <span class="author-role">Creative Director</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+     CLIENT LOGOS BAR
+══════════════════════════════════════════════════════════ -->
+  <div class="clients-bar">
+    <p class="clients-label">Trusted by organizations across Africa</p>
+    <div class="clients-logos">
+      <span class="client-name">Rwanda TV</span>
+      <span class="client-name">Kigali Nights</span>
+      <span class="client-name">AfricanFilm+</span>
+      <span class="client-name">East Africa Times</span>
+      <span class="client-name">Ubuntu Media</span>
+      <span class="client-name">Gorilla Films</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Pascal<span>.</span></h3>
+        <p>Photographie & vidéographie cinématique à Dakar, Sénégal. Disponible dans toute l'Afrique de l'Ouest.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Instagram">&#9426;</a>
+          <a href="#" class="footer-social" aria-label="YouTube">&#9654;</a>
+          <a href="#" class="footer-social" aria-label="LinkedIn">&#9670;</a>
+          <a href="#" class="footer-social" aria-label="Twitter">&#9733;</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="contact.html">Portraits</a></li>
+          <li><a href="contact.html">Videography</a></li>
+          <li><a href="contact.html">Events</a></li>
+          <li><a href="contact.html">Documentary</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+221762436893">+221 762 436 893</a></li>
+          <li><a href="https://wa.me/221762436893" target="_blank">WhatsApp</a></li>
+          <li><a href="contact.html">Dakar, Sénégal 🇸🇳</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2024 Mukiza Pascal Photography. Tous droits réservés.</p>
+      <p class="footer-copy">Dakar, Sénégal 🇸🇳</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" aria-label="Close">&times;</button>
+    <button class="lightbox-prev" aria-label="Previous">&#8592;</button>
+    <div class="lightbox-inner"></div>
+    <button class="lightbox-next" aria-label="Next">&#8594;</button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
